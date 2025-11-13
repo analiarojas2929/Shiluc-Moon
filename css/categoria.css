@@ -1,0 +1,149 @@
+/* Layout Categoría */
+.categoria-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: calc(100vh - 80px); /* deja espacio para el header */
+}
+
+/* Sidebar */
+.sidebar-categorias {
+    background-color: #1b1b22;
+    padding: 20px;
+    border-right: 2px solid #cc4ca1;
+}
+
+.sidebar-categorias h2 {
+    color: #cc4ca1;
+    margin-bottom: 20px;
+}
+
+.sidebar-categorias ul {
+    list-style: none;
+}
+
+.sidebar-categorias li {
+    margin-bottom: 15px;
+}
+
+.sidebar-categorias a {
+    color: #f8f8f8;
+    text-decoration: none;
+}
+
+.sidebar-categorias a:hover {
+    color: #cc4ca1;
+}
+
+/* Productos */
+.categoria-productos {
+    padding: 20px;
+}
+
+.categoria-productos h2 {
+    color: #cc4ca1;
+    margin-bottom: 20px;
+}
+
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.producto-card {
+    background-color: #1b1b22;
+    border-radius: 10px;
+    height: 200px;
+    border: 1px solid #cc4ca1;
+}
+
+
+/* Header */
+.header {
+  width: 100%;
+  background-color: #1b1b22;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Contenedor interno para centrar y alinear todo */
+.header-inner {
+  max-width: 900px;          /* ajusta si necesitas más/menos ancho */
+  margin: 0 auto;             /* centra el contenido */
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Logo */
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #cc4ca1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;      /* evita subrayado y color azul */
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #cc4ca1;
+}
+
+/* NAV (centrado) */
+.nav {
+  flex: 1;                    /* ocupa espacio medio para centrar los links */
+}
+
+.nav ul {
+  display: flex;
+  justify-content: center;    /* centra los items */
+  gap: 40px;                  /* separación entre links */
+  list-style: none;           /* sin viñetas */
+  margin: 0;                  /* quita márgenes por defecto del UL */
+  padding: 0;                 /* quita padding por defecto del UL */
+}
+
+.nav a,
+.nav a:visited {              /* evita color azul de links visitados */
+  color: #f8f8f8;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color .25s;
+}
+
+.nav a:hover {
+  color: #cc4ca1;
+}
+
+/* Botón Iniciar sesión (a la derecha) */
+.login-btn {
+  margin-left: 24px;          /* espacio respecto a 'Contacto' */
+  background: #cc4ca1;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background .25s, transform .2s;
+  white-space: nowrap;        /* evita salto de línea en el botón */
+}
+
+.login-btn:hover {
+  background: #a13b83;
+  transform: translateY(-1px);
+}
+
+/* elimina esta regla que te descuadra el nav
+.nav { margin-left: 50px; }
+*/

@@ -1,0 +1,128 @@
+/* Modal styles inspired by iniciar.css but scoped for modal */
+:root{
+  --modal-bg: #1b1b22;
+  --accent: #cc4ca1;
+  --muted: #cfc8d1;
+}
+
+/* Base modal container */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.modal[aria-hidden="true"] { display: none; }
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--modal-bg);
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  color: #fff;
+  text-align: center;
+}
+
+.modal-panel h1 { color: #fff; margin: 12px 0 18px; }
+
+.modal-close{
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.modal-panel input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+}
+
+/* Password field with toggle icon */
+.password-field {
+  position: relative;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 40px; /* espacio para el icono */
+  margin: 0;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-password:hover {
+  opacity: 1;
+}
+
+.eye-icon {
+  width: 20px;
+  height: 20px;
+  color: #cfc8d1;
+}
+
+.toggle-password.active .eye-icon {
+  color: var(--accent);
+}
+
+.modal-panel .btn{
+  width: 100%;
+  padding: 12px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.register-link { margin-top: 10px; color: #da56c8; }
+.register-link a { color: #fff; text-decoration: none; }
+
+.form-errors {
+  background: rgba(204, 76, 161, 0.08);
+  border: 1px solid #cc4ca1;
+  color: #ffd7f0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+
+@media (max-width:480px){
+  .modal-panel{ padding: 18px; margin: 0 12px; }
+}

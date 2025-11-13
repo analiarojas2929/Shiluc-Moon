@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Shiluc Moon</title>
+
+<!-- ICON PAGE -->
+
+    <link rel="icon" type="image/png" href="img/logo-modified.png">
+
+<!-- CSS -->
+
+    <link rel="stylesheet" href="/css/iniciar.css">
+</head>
+
+
+
+<body class="login-body">
+    <div class="login-container">
+        <a href="home.html">
+        <img src="img/logo-modified.png" class="logo-icon">
+        </a>
+        <h1>Iniciar Sesión</h1>
+
+
+<!-- FORMULARIO -->
+
+ <form id="loginForm" novalidate>
+      <input type="email" id="email" placeholder="Correo electrónico" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <div id="loginErrors" class="form-errors" style="display:none;"></div>
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p class="register-link">¿No tienes cuenta? <a href="/registro.html">Crear cuenta</a></p>
+  </div>
+
+
+<!-- SCRIPT -->
+<!-- VALIDACION DE CAMPOS CON METODO POST -->
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    const r = await fetch(`${API}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await r.json();
+    if (!r.ok) return alert(data.message || "Correo o contraseña incorrectos.");
+
+    setToken(data.token);
+    const returnUrl = new URLSearchParams(location.search).get("returnUrl");
+    location.href = returnUrl || "home.html";
+  } catch {
+    alert("Error de red. Intenta más tarde.");
+  }
+});
+</script>
+
+<!-- SCRIPT AUTHENTICATHOR JS -->
+
+  <script src="js/auth.js"></script>
+
+<!-- VALIDACION DE CAMPOS JUNTO CON LA API LOS CUALES VALIDA CON JSON -->
+
+  <script>
+  const API = "http://localhost:3000";
+
+  function showLoginError(msg) {
+    const el = document.getElementById("loginErrors");
+    el.innerHTML = `• ${msg}`;
+    el.style.display = "block";
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const errorsEl = document.getElementById("loginErrors");
+    errorsEl.style.display = "none"; errorsEl.innerHTML = "";
+
+    if (!email || !password) return showLoginError("Completa ambos campos.");
+
+    try {
+      const r = await fetch(`${API}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await r.json();
+
+      if (!r.ok) {
+        showLoginError(data.message || "Correo o contraseña incorrectos.");
+        return;
+      }
+
+      setToken(data.token);
+      // redirección inteligente: vuelve a donde te pidieron login
+      const returnUrl = new URLSearchParams(location.search).get("returnUrl");
+      location.href = returnUrl || "home.html";
+    } catch (err) {
+      showLoginError("Error de red. Intenta más tarde.");
+    }
+  });
+  </script>
+</body>
+</html>

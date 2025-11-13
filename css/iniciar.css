@@ -1,0 +1,84 @@
+/* LOGIN */
+.login-body {
+    background: url("../img/portada.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #494242;
+    font-weight: bold;
+}
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;     /* ✅ centra todo horizontalmente */
+    width: 100%;
+}
+
+.login-container {
+    background-color: #1b1b22;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(204, 76, 161, 0.3);
+    text-align: center;
+    width: 300px;
+}
+
+.login-container h1 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #cc4ca1;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.login-container button:hover {
+    opacity: 0.8;
+}
+
+.register-link {
+    color: #da56c8;
+}
+
+.register-link a {
+    color: #ffffff;
+    text-decoration: none;
+}
+.logo-icon {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #cc4ca1; /* tono rosado de tu marca */
+}
+
+.form-errors {
+  background: rgba(204, 76, 161, 0.1);
+  border: 1px solid #cc4ca1;
+  color: #ffd7f0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.logout-btn {
+  background: #444;
+}

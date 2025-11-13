@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categorías - Shiluc Moon</title>
+  <link rel="icon" type="image/png" href="../img/logo-modified.png" />
+  <link rel="stylesheet" href="/css/categoria.css" />
+  <!-- Iconos -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="../home.html" class="logo">
+        <img src="../img/logo-modified.png" alt="Shiluc Moon" class="logo-icon" />
+        <span>Shiluc Moon</span>
+      </a>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="categoria.html">Productos</a></li>
+          <li><a href="categoria.html">Categorías</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a id="authBtn" href="../iniciar.html" class="login-btn">
+        <i class="fas fa-user"></i> Iniciar sesión
+    </a>
+    </div>
+  </header>
+
+  <!-- Layout general -->
+  <div class="categoria-layout">
+    <!-- Sidebar de categorías -->
+    <aside class="sidebar-categorias">
+      <h2>Categorías</h2>
+      <ul id="category-list">
+        <!-- data-category debe coincidir con el campo "category" de tus productos -->
+        <li><a href="#" data-category="">Todas</a></li>
+        <li><a href="#" data-category="bisuteria">Bisutería</a></li>
+        <li><a href="#" data-category="velas">Velas</a></li>
+        <li><a href="#" data-category="posaderos">Posaderos</a></li>
+        <li><a href="#" data-category="resina">Resina</a></li>
+        <li><a href="#" data-category="pulseras">Pulseras</a></li>
+        <li><a href="#" data-category="colgantes">Colgantes</a></li>
+      </ul>
+
+      <h2>Servicios</h2>
+      <ul>
+        <li><a href="#">Lecturas de Tarot</a></li>
+        <li><a href="#">Limpiezas Energéticas</a></li>
+      </ul>
+    </aside>
+
+    <!-- Grid de productos -->
+    <section class="categoria-productos">
+      <h2>Productos</h2>
+
+      <!-- Contenedor dinámico -->
+      <div id="products-container" class="productos-grid"></div>
+    </section>
+  </div>
+
+  <!-- Script: cargar productos y agregar al carrito -->
+  <script>
+    const API = "https://TU_API_URL"; // <-- Reemplaza con tu API real
+    const DEFAULT_IMG = "../img/default.jpg"; // pon una imagen por defecto si quieres
+
+    // Carga productos, opcionalmente filtrados por categoría
+    async function loadProducts(category = "") {
+      try {
+        // Puedes soportar filtro en backend: /products?category=velas
+        const url = category
+          ? `${API}/products?category=${encodeURIComponent(category)}`
+          : `${API}/products`;
+
+        const r = await fetch(url);
+        const products = await r.json();
+        renderCards(products);
+      } catch (e) {
+        console.error(e);
+        document.getElementById("products-container").innerHTML =
+          "<p style='color:#fff'>No se pudieron cargar los productos.</p>";
+      }
+    }
+
+    // Renderizado de tarjetas
+    function renderCards(products = []) {
+      const container = document.getElementById("products-container");
+      container.innerHTML = "";
+
+      if (!products.length) {
+        container.innerHTML = "<p style='color:#fff'>Sin productos disponibles.</p>";
+        return;
+      }
+
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "producto-card";
+
+        const imgSrc = Array.isArray(p.images) && p.images.length ? p.images[0] : DEFAULT_IMG;
+        const price = typeof p.price === "number" ? p.price : 0;
+
+        card.innerHTML = `
+          <img src="${imgSrc}" alt="${p.title || "Producto"}" />
+          <h3>${p.title || "Producto"}</h3>
+          <p class="price">$${price.toLocaleString("es-CL")}</p>
+          <div class="card-actions">
+            <button class="ver-btn" onclick="verProducto('${p._id}')">
+              Ver
+            </button>
+            <button class="add-btn" onclick="addToCart('${p._id}')">
+              <i class="fa-solid fa-cart-plus"></i> Agregar
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    // Agregar al carrito
+    async function addToCart(productId, qty = 1) {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("Inicia sesión para agregar al carrito");
+        // Opcional: redirigir al login
+        // location.href = "../login.html";
+        return;
+      }
+
+      try {
+        const r = await fetch(`${API}/cart/add`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({ productId, qty }),
+        });
+
+        if (!r.ok) {
+          const err = await r.json().catch(() => ({}));
+          alert(err.message || "No se pudo agregar");
+          return;
+        }
+
+        alert("Producto agregado al carrito");
+      } catch (e) {
+        console.error(e);
+        alert("Error de red al agregar al carrito");
+      }
+    }
+
+    // Ver producto (lleva a una página de detalle si la tienes)
+    function verProducto(id) {
+      // Crea producto.html para detalle y pásale el id por querystring
+      // p.ej: producto.html?id=XXXX
+      location.href = `producto.html?id=${encodeURIComponent(id)}`;
+    }
+
+    // Click en categorías (filtrado)
+    document.getElementById("category-list")?.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-category]");
+      if (!a) return;
+      e.preventDefault();
+      const cat = a.getAttribute("data-category") || "";
+      loadProducts(cat);
+      // opcional: resaltar categoría activa
+      document.querySelectorAll('#category-list a').forEach(el => el.classList.remove('active'));
+      a.classList.add('active');
+    });
+
+    // Cargar productos al iniciar
+    document.addEventListener("DOMContentLoaded", () => {
+      // Si vienes con ?category=xxx en la URL, úsalo:
+      const params = new URLSearchParams(location.search);
+      const cat = params.get("category") || "";
+      loadProducts(cat);
+      // marcar activa
+      if (cat) {
+        const link = document.querySelector(`#category-list a[data-category="${cat}"]`);
+        link?.classList.add('active');
+      } else {
+        document.querySelector('#category-list a[data-category=""]')?.classList.add('active');
+      }
+    });
+  </script>
+  <script src="js/auth.js"></script>
+
+</body>
+</html>
